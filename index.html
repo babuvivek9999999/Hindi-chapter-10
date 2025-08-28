@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जूठन - वस्तुनिष्ठ प्रश्नोत्तरी</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .ad-container {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        h1, h2 {
+            color: #1a73e8;
+            text-align: center;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        #question-area {
+            min-height: 150px;
+            margin-bottom: 20px;
+        }
+
+        #question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .options label:hover {
+            background-color: #e8f0fe;
+        }
+        
+        .options input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        
+        .options label.selected {
+             background-color: #e8f0fe;
+             border-color: #1a73e8;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 12px;
+        }
+        
+        #navigation-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #1a73e8;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: #155ab3;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn#prev-btn {
+            background-color: #6c757d;
+        }
+        .nav-btn#prev-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #welcome-container, #results-container {
+            text-align: center;
+        }
+
+        #quiz-container, #results-container {
+            display: none;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        #progress-indicator {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        #score-breakdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .summary-card {
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 130px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-label {
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .summary-count {
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .correct-summary {
+            background-color: #e8f5e9;
+            border-bottom: 4px solid #4caf50;
+        }
+        .correct-summary .summary-count {
+            color: #4caf50;
+        }
+
+        .incorrect-summary {
+            background-color: #ffebee;
+            border-bottom: 4px solid #f44336;
+        }
+        .incorrect-summary .summary-count {
+            color: #f44336;
+        }
+
+        .unanswered-summary {
+            background-color: #f5f5f5;
+            border-bottom: 4px solid #6c757d;
+        }
+        .unanswered-summary .summary-count {
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ====== Top Ad Slot ====== -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '4b505c9273cf9161c278efee028f35e2',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/4b505c9273cf9161c278efee028f35e2/invoke.js"></script>
+    </div>
+
+    <!-- ====== Main Quiz Container ====== -->
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-container">
+            <h1>जूठन - वस्तुनिष्ठ प्रश्नोत्तरी</h1>
+            <p>टेस्ट शुरू करने से पहले कृपया अपना नाम दर्ज करें।</p>
+            <input type="text" id="userName" placeholder="अपना नाम यहाँ लिखें">
+            <button class="nav-btn" id="start-btn" style="width: 100%;">क्विज़ शुरू करें</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-container">
+            <h2>कक्षा 12 | हिंदी पाठ - 10 "जूठन"</h2>
+            <div id="question-area">
+                <!-- Current Question will be loaded here -->
+            </div>
+
+            <div id="navigation-area">
+                <button class="nav-btn" id="prev-btn">पिछला</button>
+                <span id="progress-indicator"></span>
+                <button class="nav-btn" id="next-btn">अगला</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-container">
+            <h2 id="result-heading">आपका परिणाम</h2>
+            <p id="score-text" style="font-size: 1.5em; font-weight: bold; text-align: center;"></p>
+            <div id="score-breakdown"></div>
+            <button class="nav-btn" id="retry-btn" style="margin-top:20px; width: 100%;">फिर से प्रयास करें</button>
+        </div>
+    </div>
+    
+    <!-- ====== Bottom Ad Slot ====== -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '4b505c9273cf9161c278efee028f35e2',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/4b505c9273cf9161c278efee028f35e2/invoke.js"></script>
+    </div>
+
+    <script>
+        const quizData = [
+            // Questions from the images
+            { question: "ओमप्रकाश वाल्मीकि की रचना है?", options: ["रोज", "तिरिछ", "जूठन", "उसने कहा था"], answer: "C" },
+            { question: "'जूठन' क्या है?", options: ["जूठा", "कहानी", "शब्दचित्र", "आत्मकथा"], answer: "D" },
+            { question: "'दलित साहित्य का सौंदर्य शास्त्र' नामक आलोचना पुस्तक किसने लिखी है?", options: ["ओमप्रकाश वाल्मीकि", "मलयज", "दिनकर", "नामवर सिंह"], answer: "A" },
+            { question: "ओमप्रकाश वाल्मीकि को 'डॉ. अम्बेडकर राष्ट्रीय पुरस्कार' कब प्राप्त हुआ?", options: ["1995 ई. में", "1996 ई. में", "1993 ई. में", "1994 ई. में"], answer: "C" },
+            { question: "'जूठन' शीर्षक आत्मकथा में स्कूल के हेडमास्टर का क्या नाम है?", options: ["कलीराम", "सियाराम", "हरीराम", "हराम"], answer: "A" },
+            { question: "लेखक को स्कूल में झाड़ू लगाते हुए किसने देख लिया था?", options: ["माँ ने", "भाई ने", "पिताजी ने", "भाभी ने"], answer: "C" },
+            { question: "ओमप्रकाश और सुखदेव सिंह त्यागी किस शीर्षक पाठ के पात्र हैं?", options: ["जूठन", "ओ सदानीरा", "तिरिछ", "सिपाही की माँ"], answer: "A" },
+            { question: "'जूठन' शीर्षक आत्मकथा के लेखक के बड़े भाई का नाम क्या था?", options: ["सुखवीर", "मनमीत", "गजोधर", "कालीराम"], answer: "A" },
+            { question: "'सदियों का संताप' शीर्षक कृति किसकी है?", options: ["ओमप्रकाश वाल्मीकि", "नामवर सिंह", "मलयज", "उदय प्रकाश"], answer: "A" },
+            { question: "ओमप्रकाश वाल्मीकि का जन्म कहाँ हुआ था?", options: ["बरला, मुजफ्फरनगर", "महुई, आजमगढ़", "सीतापुर", "निहालपुर, इलाहाबाद"], answer: "A" },
+            { question: "ओमप्रकाश वाल्मीकि को 'परिवेश सम्मान' किस वर्ष प्राप्त हुआ?", options: ["1997 ई.", "1995 ई.", "1994 ई.", "1993 ई."], answer: "B" },
+            { question: "'अब और नहीं' कविता संकलन किसके द्वारा रचित है?", options: ["ओमप्रकाश वाल्मीकि", "नामवर सिंह", "जे. कृष्णमूर्ति", "उदय प्रकाश"], answer: "A" },
+            { question: "'जूठन' शीर्षक पाठ में एक पशु की खाल कितने रुपए में बिकती थी?", options: ["पंद्रह रुपए में", "दस रुपए में", "बीस से पच्चीस रुपए में", "तीस रुपए में"], answer: "C" },
+            
+            // Additional 37 Questions
+            { question: "ओमप्रकाश वाल्मीकि का जन्म कब हुआ था?", options: ["30 जून, 1950", "25 जुलाई, 1952", "10 अगस्त, 1948", "15 जून, 1949"], answer: "A" },
+            { question: "'जूठन' में चित्रण हुआ है?", options: ["राजनीतिक विडंबना का", "सामाजिक विषमता का", "ऐतिहासिक चेतना का", "शैक्षिक परिवेश का"], answer: "B" },
+            { question: "सुरेंद्र सिंह किसका पोता था?", options: ["सुखदेव सिंह त्यागी", "रामदेव त्यागी", "गणपति त्यागी", "हरेराम त्यागी"], answer: "A" },
+            { question: "कौन-सा मास्टर है वो, जो मेरे लड़के से झाड़ू लगवावे है? - यह किसका कथन है?", options: ["लेखक की माँ का", "लेखक के चाचा का", "लेखक के पिताजी का", "लेखक की दादी का"], answer: "C" },
+            { question: "भाभी जी, आपके हाथ का खाना तो बहुत जायकेदार है। - यह किसने कहा?", options: ["सुरेंद्र सिंह", "सुखदेव सिंह", "जसवीर", "लेखक"], answer: "A" },
+            { question: "'सलाम' कहानी संग्रह के कहानीकार कौन हैं?", options: ["जयशंकर प्रसाद", "अज्ञेय", "ओमप्रकाश वाल्मीकि", "कृष्णा सोबती"], answer: "C" },
+            { question: "लेखक की माँ किसके यहाँ काम करती थी?", options: ["सोमदत्त तगा के घर", "यज्ञदत्त तगा के घर", "ब्रह्मदेव तगा के घर", "ज्ञानदेव तगा के घर"], answer: "C" },
+            { question: "हेडमास्टर ने लेखक को किस पेड़ की टहनियों की झाड़ू बनाने को कहा?", options: ["आम", "नीम", "शीशम", "पीपल"], answer: "C" },
+            { question: "ओमप्रकाश वाल्मीकि के पिता का क्या नाम था?", options: ["छोटनलाल", "जगरनाथ", "मदनलाल", "किशोरीलाल"], answer: "A" },
+            { question: "ओमप्रकाश वाल्मीकि की माता का क्या नाम था?", options: ["सुंदरी देवी", "मकुंदी देवी", "बसन्ती देवी", "पार्वती देवी"], answer: "B" },
+            { question: "लेखक को कक्षा में कहाँ बैठना पड़ता था?", options: ["सबसे आगे", "खिड़की के पास", "दरवाजे के पास सबसे पीछे", "मास्टर की मेज के पास"], answer: "C" },
+            { question: "त्यागी के घर शादी में लेखक की माँ को क्या मिला?", options: ["खाना", "कपड़े", "पैसे", "सिर्फ जूठन"], answer: "D" },
+            { question: "जूठन की सूखी पूड़ियों को लेखक और उसका परिवार क्या करता था?", options: ["फेंक देते थे", "जानवरों को खिलाते थे", "बरसात के दिनों में पानी में भिगोकर खाते थे", "बेच देते थे"], answer: "C" },
+            { question: "लेखक के चाचा ने मरे हुए बैल की खाल उतारने में लेखक की मदद क्यों नहीं की?", options: ["वे डर गए थे", "वे थक गए थे", "उन्हें काम नहीं आता था", "वे बीमार थे"], answer: "B" },
+            { question: "ओमप्रकाश वाल्मीकि को प्यार से 'मुंशीजी' कौन कहता था?", options: ["हेडमास्टर", "माँ", "पिताजी", "दोस्त"], answer: "C" },
+            { question: "'मेघदूत' नामक नाट्य संस्था कहाँ स्थापित हुई?", options: ["उत्तर प्रदेश", "बिहार", "हरियाणा", "महाराष्ट्र"], answer: "D" },
+            { question: "पाठ में वर्णित बैल की मृत्यु कैसे हुई थी?", options: ["बीमारी से", "भूख से", "अत्यधिक काम से", "अज्ञात कारण से"], answer: "A" },
+            { question: "'इनसे यह न कराओ... भूखे रह लेंगे... इन्हें इस गंदगी में न घसीटो' - यह किसने कहा?", options: ["लेखक की माँ ने", "लेखक की बहन ने", "लेखक की भाभी ने", "लेखक की दादी ने"], answer: "C" },
+            { question: "ओमप्रकाश ने किस विषय में एम.ए. किया था?", options: ["अंग्रेजी", "संस्कृत", "हिंदी", "इतिहास"], answer: "C" },
+            { question: "'घुसपैठिये' क्या है?", options: ["निबंध", "कहानी संग्रह", "उपन्यास", "कविता"], answer: "B" },
+            { question: "आत्मकथा में वर्णित माँ-बाप की मेहनत का क्या उद्देश्य था?", options: ["अमीर बनना", "बच्चों की अच्छी परवरिश और पढ़ाई", "गाँव में सम्मान पाना", "जमीन खरीदना"], answer: "B" },
+            { question: "ओमप्रकाश वाल्मीकि का निधन कब हुआ था?", options: ["15 नवंबर, 2011", "16 नवंबर, 2012", "17 नवंबर, 2013", "18 नवंबर, 2014"], answer: "C" },
+            { question: "आत्मकथा का अंत किस घटना से होता है?", options: ["लेखक की नौकरी लगने से", "सुरेंद्र सिंह के घर खाना खाने से", "पिताजी की मृत्यु से", "गाँव छोड़ने से"], answer: "B" },
+            { question: "ओमप्रकाश वाल्मीकि हिंदी में किस आंदोलन से जुड़े महत्वपूर्ण रचनाकार हैं?", options: ["प्रगतिशील आंदोलन", "दलित आंदोलन", "नई कहानी आंदोलन", "समाजवादी आंदोलन"], answer: "B" },
+            { question: "लेखक को झाड़ू लगाते देख पिताजी ने क्या किया?", options: ["उसे डाँटा", "मास्टर से बात की", "झाड़ू छीनकर दूर फेंक दी", "उसे घर ले गए"], answer: "C" },
+            { question: "त्यागी की लड़की की शादी में किसने गाँव भर की चारपाइयाँ ढोकर इकट्ठी की थी?", options: ["लेखक ने", "लेखक के पिताजी ने", "लेखक के भाई ने", "लेखक के चाचा ने"], answer: "B" },
+            { question: "स्कूल के कमरे और बरामदे किसने साफ किए थे?", options: ["अन्य छात्रों ने", "चपरासी ने", "लेखक ने", "मास्टर ने"], answer: "C" },
+            { question: "सुखदेव सिंह त्यागी ने लेखक की माँ को पत्तल क्यों नहीं दिया?", options: ["पत्तल खत्म हो गए थे", "वह उन्हें देना भूल गया", "उसने कहा कि जूठन टोकरी में ले जाओ", "वह उन्हें पहचान नहीं पाया"], answer: "C" },
+            { question: "'जूठन' शीर्षक आत्मकथा का प्रकाशन कब हुआ?", options: ["1995", "1997", "1999", "2001"], answer: "B" },
+            { question: "लेखक की पत्नी का नाम क्या था?", options: ["सविता", "सुनीता", "चंदा", "विमला"], answer: "C" },
+            { question: "ओमप्रकाश वाल्मीकि की रचना 'महाराष्ट्र में मेघदूत' क्या है?", options: ["नाटक", "कहानी", "आलोचना", "कविता"], answer: "A" },
+            { question: "जब लेखक बच्चा था, शादी-ब्याह के मौकों पर उनके परिवार वालों को खाने के लिए क्या मिलता था?", options: ["मिठाई", "पूरी-सब्जी", "जूठन", "पैसे"], answer: "C" }
+        ];
+
+        // --- DOM Element References ---
+        const welcomeContainer = document.getElementById('welcome-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const retryBtn = document.getElementById('retry-btn');
+
+        const questionArea = document.getElementById('question-area');
+        const scoreText = document.getElementById('score-text');
+        const scoreBreakdown = document.getElementById('score-breakdown');
+        const userNameInput = document.getElementById('userName');
+        const resultHeading = document.getElementById('result-heading');
+        const progressIndicator = document.getElementById('progress-indicator');
+        
+        // --- State Variables ---
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let currentUserName = '';
+
+        // --- Functions ---
+        function showQuestion(index) {
+            const questionData = quizData[index];
+            let questionHTML = `<div id="question-text">${index + 1}. ${questionData.question}</div>
+                                <div class="options">`;
+            
+            questionData.options.forEach((option, i) => {
+                const optionLetter = String.fromCharCode(65 + i);
+                const isChecked = userAnswers[index] === optionLetter ? 'checked' : '';
+                questionHTML += `<label>
+                    <input type="radio" name="q${index}" value="${optionLetter}" ${isChecked}>
+                    <span>(${optionLetter}) ${option}</span>
+                </label>`;
+            });
+            
+            questionHTML += `</div>`;
+            questionArea.innerHTML = questionHTML;
+
+            progressIndicator.innerText = `प्रश्न ${index + 1} / ${quizData.length}`;
+            prevBtn.classList.toggle('hidden', index === 0);
+            nextBtn.innerText = (index === quizData.length - 1) ? 'क्विज़ सबमिट करें' : 'अगला';
+            
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    document.querySelectorAll(`#question-area .options label`).forEach(label => label.classList.remove('selected'));
+                    e.target.parentElement.classList.add('selected');
+                });
+            });
+
+            if (userAnswers[index]) {
+                const selectedRadio = document.querySelector(`input[name="q${index}"][value="${userAnswers[index]}"]`);
+                if (selectedRadio) selectedRadio.parentElement.classList.add('selected');
+            }
+        }
+        
+        function saveAnswer() {
+            const selectedOption = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+            if (selectedOption) userAnswers[currentQuestionIndex] = selected-option.value;
+        }
+
+        function startQuiz() {
+            currentUserName = userNameInput.value.trim();
+            if (currentUserName === "") {
+                alert("कृपया अपना नाम दर्ज करें!");
+                return;
+            }
+            
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            
+            welcomeContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+            quizContainer.style.display = 'block';
+            
+            showQuestion(currentQuestionIndex);
+        }
+
+        function showResults() {
+            let score = 0;
+            let unansweredCount = 0;
+
+            quizData.forEach((item, index) => {
+                if (userAnswers[index] === null) {
+                    unansweredCount++;
+                } else if (userAnswers[index] === item.answer) {
+                    score++;
+                }
+            });
+
+            const incorrectCount = quizData.length - score - unansweredCount;
+
+            resultHeading.innerText = `बहुत बढ़िया, ${currentUserName}!`;
+            scoreText.innerText = `आपका कुल स्कोर: ${quizData.length} में से ${score}`;
+            
+            scoreBreakdown.innerHTML = `
+                <div class="summary-card correct-summary">
+                    <span class="summary-label">सही जवाब</span>
+                    <span class="summary-count">✓ ${score}</span>
+                </div>
+                <div class="summary-card incorrect-summary">
+                    <span class="summary-label">गलत जवाब</span>
+                    <span class="summary-count">✗ ${incorrectCount}</span>
+                </div>
+                <div class="summary-card unanswered-summary">
+                    <span class="summary-label">छोड़े गए</span>
+                    <span class="summary-count">? ${unansweredCount}</span>
+                </div>
+            `;
+
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+        }
+
+        // --- Event Listeners ---
+        startBtn.addEventListener('click', startQuiz);
+
+        nextBtn.addEventListener('click', () => {
+            saveAnswer();
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            } else {
+                showResults();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            saveAnswer();
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        });
+
+        retryBtn.addEventListener('click', () => {
+            resultsContainer.style.display = 'none';
+            welcomeContainer.style.display = 'block';
+            userNameInput.value = '';
+        });
+
+    </script>
+</body>
+</html>
